@@ -6,6 +6,7 @@ import { ensureDemoMatch } from './utils/seedDemoMatch.js';
 import { wsManager } from './websocket/wsServer.js';
 import { matchSimulator } from './simulator/matchSimulator.js';
 import { scoreCompletedOver } from './services/predictionScoring.js';
+import { generateAsyncCommentary } from './ai/commentaryService.js';
 
 async function startServer() {
   await connectDB();
@@ -19,6 +20,8 @@ async function startServer() {
     wsBroadcaster: wsManager,
     onOverCompleted: (matchId, innings, over) =>
       scoreCompletedOver(matchId, innings, over, wsManager),
+    onBallCreated: (ball, match) =>
+      generateAsyncCommentary(ball, match, wsManager),
   });
 
   // Start the singleton simulator exactly once for this backend instance

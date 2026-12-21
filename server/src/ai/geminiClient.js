@@ -4,6 +4,9 @@ import { env } from '../config/env.js';
 let cachedClient = null;
 
 export function isGeminiConfigured() {
+  if (env.nodeEnv === 'test' || process.env.VITEST === 'true') {
+    return false;
+  }
   return Boolean(
     env.geminiApiKey &&
       env.geminiApiKey.trim() !== '' &&
