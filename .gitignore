@@ -25,3 +25,4 @@ Thumbs.db
 # Coverage & Test artifacts
 coverage/
 .vitest/
+INTERVIEW_PREPARATION.md
