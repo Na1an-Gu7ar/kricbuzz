@@ -8,12 +8,15 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'https://kricbuzz-92pc.onrender.com',
         changeOrigin: true,
+        secure: true,
       },
       '/ws': {
-        target: 'ws://localhost:5000',
+        target: 'https://kricbuzz-92pc.onrender.com',
+        changeOrigin: true,
         ws: true,
+        secure: true,
       },
     },
   },
