@@ -193,10 +193,3 @@ npm run load:http
 1. **MongoDB Atlas**: Create a cluster, allow Render's IP / `0.0.0.0/0` (with strong DB user credentials), and copy the `MONGODB_URI`.
 2. **Render (Backend)**: Deploy `server/` using `render.yaml` (`Web Service`, persistent Node process — **not** serverless, so WebSockets and the continuous simulator stay alive). Set `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, and `CLIENT_ORIGIN=https://<your-vercel-domain>`.
 3. **Vercel (Frontend)**: Deploy `client/` (root directory `client`, build command `npm run build`, output directory `dist`). Set `VITE_API_URL=https://<your-render-domain>/api` and `VITE_WS_URL=wss://<your-render-domain>/ws`.
-
----
-
-## Known Limitations
-
-- The current simulator and in-memory WebSocket subscriber map assume a **single persistent backend instance**. Scaling horizontally across multiple Node instances requires a distributed leader lock (e.g. Redis `SET NX PX`) for the simulator and Redis Pub/Sub for cross-instance WebSocket broadcasting.
-- Chat rate limiting is in-memory per instance; multi-instance deployments should move the sliding window to Redis.
